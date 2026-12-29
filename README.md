@@ -1,151 +1,49 @@
 # GoGuardian
 
-**One Panic Button. All Responders. Faster Help.**
+**One Panic Button. All Responders. Faster Help.** is the product vision for a South African community-safety prototype.
 
-GoGuardian is a **mobile-first emergency response app** built with **Expo & React Native** for South Africa. It unifies public, private, and community responders to ensure **faster help, smarter coordination, and improved safety**, especially for **gender-based violence (GBV) victims**.
+GoGuardian is an Expo and React Native mobile application concept intended to help people find safety resources, contact trusted people, share location, and access contextual guidance. This repository contains the mobile client, not a deployed emergency dispatch network. **Do not rely on this prototype or its AI responses to summon emergency services.**
 
----
+## Current repository scope
 
-## 🆘 Project Overview
+- Personal login, registration and password-reset screens, with a personal app and AI assistant in the main navigation.
+- Personal safety screens and UI modules including family map, location sharing, reports, smart routes, profile and panic controls.
+- Shared community alert, emergency contact and communication components.
+- Client-side API services and optional AI integration; these require separate services and configuration. Live responder dispatch, USSD coordination, and production backend/database are not provided by this repository.
+- Business authentication screens exist in a separate folder; they are not wired into the main navigation in `App.js`.
 
-South Africa’s emergency response system is fragmented:
+## Technology
 
-* SAPS (10111), private security companies, CPFs, medical services, and NGOs operate independently.
-* Victims don’t know who to call, and responders rarely coordinate.
+Expo SDK 54, React Native 0.81, React 19, React Navigation, Firebase client SDK, Axios, Expo location/contacts/SMS, and React Native Maps. The package manifest and the local configuration are the source of truth for exact dependencies.
 
-**GoGuardian solves this**:
+## Getting started
 
-* **One-button panic alerts** (App + USSD)
-* **AI Safety Assistant** for guidance during emergencies
-* **Live location tracking & sharing**
-* **Family safety dashboard**
-* **Vehicle safety mode**
-* **Incident reporting & evidence upload**
-* **Safe route navigation**
-* **Community safety alerts**
+Install Node.js compatible with Expo SDK 54 and run from the repository root:
 
----
-
-## 🌍 What Inspired the Project
-
-South Africa faces high levels of **crime and gender-based violence**, and many people struggle to get help fast when danger strikes. During emergencies, **seconds can determine safety**, but response systems are often slow, uncoordinated, or confusing.
-
-Our team realized:
-
-* **Most people don’t know who to call in a crisis**
-* SAPS, CPFs, private security, medics, and NGOs **respond separately**, not together
-* **GBV survivors need both police + emotional/social support**
-* Families want to **feel connected and protected**, especially when travelling at night or alone
-
-GoGuardian was inspired by the belief that **technology can bring responders and communities together**.
-By connecting emergency services, community patrols, and support networks, **we can reduce response times and save lives**.
-
-GoGuardian focuses not only on **emergency reaction**, but also **prevention, safety awareness, and empowerment**.
-
----
-
-## 🚨 Key Features
-
-* **Emergency Panic Button**
-* **AI Safety Assistant & Threat Assessment**
-* **Live Location Tracking**
-* **Family Safety Dashboard**
-* **Vehicle Safety Mode**
-* **Emergency Contacts Auto-Notify**
-* **Direct SAPS / CPF / Security / Medical Routing**
-* **Incident Reporting + Evidence Upload**
-* **Safe Route Navigation**
-* **Community Safety Alerts**
-
----
-
-## 💡 Innovation
-
-GoGuardian is the **first coordinated safety response network** designed to connect:
-
-✅ SAPS
-✅ CPF Patrol Units
-✅ Private Security
-✅ Medical Responders
-✅ GBV Crisis Support Teams & Shelters
-
-**Key Innovations:**
-
-| Innovation                       | Impact                                      |
-| -------------------------------- | ------------------------------------------- |
-| Unified Multi-Responder Dispatch | Cuts response time and eliminates confusion |
-| Shared Live Map for Responders   | Improves coordination and backup support    |
-| AI Safety Assistant              | Guides users before help arrives            |
-| Safe Route Navigation            | Prevents danger instead of only reacting    |
-| Family Safety Tracking           | Protects vulnerable groups continuously     |
-
----
-
-## 🆚 Competitor Comparison
-
-| Feature                 | **Competitor**       | **GoGuardian**                    |
-| ----------------------- | ---------------- | --------------------------------- |
-| Responder Type          | Single responder | Multi-agency coordinated response |
-| CPF Integration         | ❌                | ✅                                 |
-| GBV Specialized Support | ❌                | ✅                                 |
-| AI Safety Assistant     | ❌                | ✅                                 |
-| Safe Route Navigation   | ❌                | ✅                                 |
-| Evidence Upload         | Basic            | Structured legal/GBV support      |
-| Family Tracking         | Limited          | Full real-time dashboard          |
-
-**GoGuardian’s edge:** **Coordination**, not just reporting.
-
----
-
-## 🛠️ Tech Stack
-
-* **Expo / React Native** (Mobile App)
-* **Node.js / .NET API** (Backend)
-* **PostgreSQL + PostGIS** (Location Data)
-* **Mapbox / OSRM** (Routing & Maps)
-* **Firebase / Appwrite** (Auth & Realtime)
-* **Twilio / SMS Gateway** (USSD + Alerts)
-
----
-
-## 🌍 Hackathon MVP Scope
-
-* Panic Button → sends simulated alert
-* AI Assistant mockup responses
-* Map view with simulated responder icons
-* Family tracking screen UI
-* Smart Route basic path suggestion
-
----
-
-## 🌟 Future Enhancements
-
-* Crime hotspot heatmaps
-* Machine-learning threat prediction
-* National dispatch center dashboard
-* Drones / dashcam live safety feeds
-
----
-
-## 📂 Repository Structure
-
-```
-GoGuardian/
-│
-├─ frontend/        # Expo App
-├─ backend/         # API
-├─ database/        # SQL & GIS
-├─ docs/            # Screens & Pitch Material
-└─ README.md
+```bash
+npm ci
+cp .env.example .env
+npm start
 ```
 
----
+Configure only test services in the local `.env` using the supplied template; Firebase, maps, Gemini and external API settings may be needed depending on the flow. Never put production credentials in a client bundle; restrict client-visible keys and use server-side integrations for production. Some API code targets external services, so setting the template alone does not provide a working backend.
 
-## 🏆 Hackathon Pitch Summary
+Use `npm run android`, `npm run ios`, `npm run web` or `npm run start:dev` for the corresponding Expo workflows. Native permissions and development builds may be required for some features. Device-level testing is necessary for contacts, location, SMS, and biometrics.
 
-**"One panic button. All emergency responders. Faster help. Safer communities."**
+## Repository structure
 
-GoGuardian empowers citizens, strengthens trust, and enhances GBV response through smarter coordination and preventive safety tools.
+| Path | Purpose |
+|---|---|
+| [App.js](App.js) | Navigation entry point |
+| [PersonalUse/](PersonalUse/) | Personal screens, components and services |
+| [BusinessUse/](BusinessUse/) | Business authentication screens |
+| [components/](components/) | Shared UI |
+| [docs/](docs/) | Folder guide and documentation |
 
----
+See [folder structure](docs/folder-structure.md) for more details.
 
+## Project vision and future work
+
+The broader product concept was inspired by the challenges of coordinating emergency support, including support for people affected by gender-based violence. Its proposed future scope includes multi-responder coordination, USSD, integrated incident reporting, map-based safety awareness, and a dispatch dashboard. These are goals rather than confirmed integrations or commitments from responders.
+
+This is a hackathon/development prototype. Validate delivery, access controls, emergency response arrangements, consent and location-data handling before any real-world use.

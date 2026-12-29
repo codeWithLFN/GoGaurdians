@@ -9,6 +9,8 @@ Screens and flows tailored for business/organization users (e.g., security provi
   - BusinessRegister.js — Registration for new business/organization users
   - BusinessForgotPassword.js — Password reset for business users
 
+These authentication screens are separate from the current personal navigation stack in `App.js`; the repository does not establish a deployed business workflow.
+
 ## Conventions
 
 - Keep business-specific UI and logic isolated from personal flows

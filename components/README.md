@@ -8,7 +8,7 @@ Reusable UI components shared across both Business and Personal flows.
 - DirectCommsWithAuth.js — Direct communications UI for authenticated users
 - EmergencyButton.js — Primary panic/emergency button component
 - EmergencyConatctList.js — Renders a list of emergency contacts
-  - Note: Consider renaming to `EmergencyContactList.js` to fix the filename typo
+- EmergencyContactList.js — Also present; use the correctly spelled path for new imports. The misspelled component is retained for compatibility.
 
 ## Usage
 
